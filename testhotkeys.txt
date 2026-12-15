@@ -1,0 +1,38 @@
+import sys
+import traceback
+
+def main():
+    listener = None
+
+    print(f"Python: {sys.executable}", flush=True)
+
+    try:
+        from pynput import keyboard
+
+        listener = keyboard.GlobalHotKeys({
+            "<ctrl>+<alt>+w": lambda: print(
+                "Ctrl+Alt+W works!", flush=True
+            ),
+        })
+
+        listener.start()
+
+        print(
+            "Press Ctrl+Alt+D to test. Press Ctrl+C here to quit.",
+            flush=True,
+        )
+
+        # Wait for the listener and surface listener-thread errors.
+        listener.join()
+
+    except KeyboardInterrupt:
+        print("\nStopping.")
+    except Exception:
+        traceback.print_exc()
+    finally:
+        if listener is not None:
+            listener.stop()
+
+
+if __name__ == "__main__":
+    main()
