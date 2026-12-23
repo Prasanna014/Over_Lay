@@ -3004,13 +3004,37 @@ class AIWorker(QThread):
 # ============================================================
 
 
+class ArrowCursorFilter(QObject):
+    """Keep the normal desktop arrow cursor everywhere on the overlay during screen shares."""
+
+    def eventFilter(self, obj, event):
+        etype = event.type()
+        if etype == QEvent.Type.ChildAdded:
+            child = event.child()
+            if isinstance(child, QWidget):
+                child.setCursor(Qt.CursorShape.ArrowCursor)
+                child.installEventFilter(self)
+        elif etype in (
+            QEvent.Type.CursorChange,
+            QEvent.Type.Enter,
+            QEvent.Type.HoverEnter,
+            QEvent.Type.HoverMove,
+        ):
+            if (
+                isinstance(obj, QWidget)
+                and obj.cursor().shape() != Qt.CursorShape.ArrowCursor
+            ):
+                obj.setCursor(Qt.CursorShape.ArrowCursor)
+        return super().eventFilter(obj, event)
+
+
 class DragHeader(QFrame):
     """Move the overlay window by dragging its header."""
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.drag_offset = None
-        self.setCursor(Qt.CursorShape.SizeAllCursor)
+        self.setCursor(Qt.CursorShape.ArrowCursor)
 
     def mousePressEvent(self, event):
         if event.button() == Qt.MouseButton.LeftButton:
@@ -3249,8 +3273,16 @@ class OverlayUI(QWidget):
 
         self.apply_theme(self._theme)
 
-        for button in self.findChildren(QPushButton):
-            button.setCursor(Qt.CursorShape.PointingHandCursor)
+        # Keep the standard arrow cursor on every control (no I-beam, hand, move, or resize cursor)
+        # so moving the mouse while screen-sharing never flashes unexpected cursor shapes.
+        self._cursor_filter = ArrowCursorFilter(self)
+        self.setCursor(Qt.CursorShape.ArrowCursor)
+        self.installEventFilter(self._cursor_filter)
+        for widget in self.findChildren(QWidget):
+            widget.setCursor(Qt.CursorShape.ArrowCursor)
+            widget.installEventFilter(self._cursor_filter)
+        self.output.viewport().setCursor(Qt.CursorShape.ArrowCursor)
+        self.output.viewport().installEventFilter(self._cursor_filter)
 
         self.escape_shortcut = QShortcut(QKeySequence("Esc"), self)
         self.escape_shortcut.activated.connect(self.hide_overlay)
