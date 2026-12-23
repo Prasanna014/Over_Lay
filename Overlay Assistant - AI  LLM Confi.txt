@@ -35,3 +35,6 @@ LLM_IMAGE_MAX_WIDTH=1280
 LLM_IMAGE_QUALITY=80
 # LLM_SYSTEM_PROMPT=You are a fast live-meeting assistant. Lead immediately with the direct answer in 1-3 short sentences or crisp bullets.
 # LLM_SCREENSHOT_PROMPT=Live meeting screenshot. Give the direct answer or fix immediately in concise bullets.
+OPENAI_BASE_URL=https://testai017.services.ai.azure.com/openai/v1
+OPENAI_RESPONSE_MODEL=gpt-6-astra
+OPENAI_TRANSCRIPTION_MODEL=whisper-1
