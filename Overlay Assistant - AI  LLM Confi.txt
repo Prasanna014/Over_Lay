@@ -34,9 +34,40 @@ LLM_IMAGE_DETAIL=auto
 LLM_IMAGE_MAX_WIDTH=1280
 LLM_IMAGE_QUALITY=80
 # LLM_SYSTEM_PROMPT=You are a fast live-meeting assistant. Lead immediately with the direct answer in 1-3 short sentences or crisp bullets.
-# LLM_SCREENSHOT_PROMPT=Live meeting screenshot. Give the direct answer or fix immediately in concise bullets.
-OPENAI_BASE_URL=https://testai017.services.ai.azure.com/openai/v1
-OPENAI_RESPONSE_MODEL=gpt-6-astra
-OPENAI_TRANSCRIPTION_MODEL=whisper-1
 
-pip install PySide6 fastapi uvicorn python-multipart openai httpx mss numpy sounddevice soundfile faster-whisper
+
+
+
+# Low-latency live-meeting tuning
+HF_HUB_DISABLE_XET=1
+STT_ENGINE=auto
+WHISPER_MODEL=tiny
+# Switch to WHISPER_MODEL=base or small for higher local accuracy, or a local folder path
+WHISPER_LANGUAGE=en
+LIVE_AUDIO_TRANSCRIPTION=true
+INTERRUPT_ON_NEW_REQUEST=true
+
+# Recording hotkey (Ctrl+Alt tap!) & frosted transparency (20-100)
+RECORD_HOTKEY=Ctrl+Alt
+SCREENSHOT_HOTKEY=Ctrl+Alt+S
+VISION_HOTKEY=Ctrl+Alt+V
+AREA_HOTKEY=Ctrl+Alt+A
+CLIPBOARD_HOTKEY=Ctrl+Alt+C
+SHOW_HOTKEY=Ctrl+Alt+D
+CANCEL_HOTKEY=Ctrl+Alt+X
+SCREENSHOT_MODE=ocr
+OVERLAY_THEME=light
+OVERLAY_OPACITY=45
+START_IN_TRAY=false
+AUTO_SHOW_ON_ANSWER=true
+
+# LLM response speed & conciseness
+# LLM_TEMPERATURE=0.2
+LLM_MAX_TOKENS=700
+LLM_REASONING_EFFORT=low
+LLM_TIMEOUT_SECONDS=60
+LLM_IMAGE_DETAIL=high
+LLM_IMAGE_MAX_WIDTH=1920
+LLM_IMAGE_QUALITY=90
+# LLM_SYSTEM_PROMPT=You are a fast live-meeting assistant. Lead immediately with the direct answer in 1-3 short sentences or crisp bullets.
+# LLM_SCREENSHOT_PROMPT=Live meeting screenshot. Give the direct answer or fix immediately in concise bullets.
